@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 - Thermia Online cloud integration: one device per heat pump (outdoor, indoor, hot water and target temperatures, hot water boost switch, online and alarm flags).
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices and the Open-Meteo example.
 
-[Unreleased]: https://github.com/gboulvin/gladys-thermia-online/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-thermia-online/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-thermia-online/releases/tag/v1.1.0
