@@ -1,6 +1,6 @@
 # Thermia Online
 
-PAC Thermia
+Thermia heat pump: temperatures, hot water boost, alarms.
 
 ## Installation
 
@@ -10,11 +10,17 @@ PAC Thermia
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the e-mail and password of your Thermia Online account (online.thermia.se), then the refresh interval (300 s by default, one minute minimum). Use **Test the account** to check the login. The integration reads the cloud: no local access is needed.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open **Discovery**: each heat pump of the account appears as one device with the outdoor, indoor, hot water and target temperatures, a **Hot water boost** switch, an **Online** flag and an **Active alarm** flag. Add it to your dashboards.
+
+## Scenes and dashboards
+
+- Triggers: **Alarm raised** (variable `title`) and **Heat pump offline**, fired when the state changes.
+- Actions: **Refresh Thermia data** and **Set hot water boost** (heat pump, on or off).
+- Widget **Heat pump**: live temperatures, a boost button and a refresh button.
 
 ## Help
 
