@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Thermia Online integration, created from the Gladys JavaScript template.
+- Thermia Online cloud integration: one device per heat pump (outdoor, indoor, hot water and target temperatures, hot water boost switch, online and alarm flags).
+- Scene triggers `alarm_raised` and `heat_pump_offline`, scene actions `refresh_data` and `set_hot_water_boost`, and the `heat_pump_status` dashboard widget.
+- Configuration: account e-mail and password, refresh interval, and a "Test the account" button.
+- Descriptions and texts in English, French, German and Spanish; cover image.
+
+### Removed
+
+- The template's demo devices and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-thermia-online/commits/main

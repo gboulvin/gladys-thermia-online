@@ -3,79 +3,99 @@
   "type": "device",
   "name": "Thermia Online",
   "description": {
-    "en": "PAC Thermia",
-    "fr": "Intégration Thermia Online pour Gladys Assistant.",
-    "de": "Thermia Online-Integration für Gladys Assistant.",
-    "es": "Integración de Thermia Online para Gladys Assistant."
+    "en": "Thermia heat pump: temperatures, hot water boost, alarms",
+    "fr": "Pompe à chaleur Thermia : températures, eau chaude, alarmes",
+    "de": "Thermia-Wärmepumpe: Temperaturen, Warmwasser-Boost, Alarme",
+    "es": "Bomba de calor Thermia: temperaturas, agua caliente, alarmas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-thermia-online:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-thermia-online/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Thermia Online account",
+        "fr": "Compte Thermia Online",
+        "de": "Thermia-Online-Konto",
+        "es": "Cuenta Thermia Online"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the e-mail and password of your Thermia Online account (online.thermia.se). Your heat pumps are read from the cloud.",
+        "fr": "Utilisez l'e-mail et le mot de passe de votre compte Thermia Online (online.thermia.se). Vos pompes à chaleur sont lues depuis le cloud.",
+        "de": "Verwenden Sie E-Mail und Passwort Ihres Thermia-Online-Kontos (online.thermia.se). Ihre Wärmepumpen werden aus der Cloud gelesen.",
+        "es": "Use el correo y la contraseña de su cuenta Thermia Online (online.thermia.se). Sus bombas de calor se leen desde la nube."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://online.thermia.se",
+          "label": {
+            "en": "Thermia Online",
+            "fr": "Thermia Online",
+            "de": "Thermia Online",
+            "es": "Thermia Online"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "E-mail of your Thermia Online account.",
+        "fr": "E-mail de votre compte Thermia Online.",
+        "de": "E-Mail Ihres Thermia-Online-Kontos.",
+        "es": "Correo de su cuenta Thermia Online."
+      },
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Thermia Online account.",
+        "fr": "Mot de passe de votre compte Thermia Online.",
+        "de": "Passwort Ihres Thermia-Online-Kontos.",
+        "es": "Contraseña de su cuenta Thermia Online."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +105,199 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the account",
+        "fr": "Tester le compte",
+        "de": "Konto testen",
+        "es": "Probar la cuenta"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alarm_raised",
+      "label": {
+        "en": "Alarm raised",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma activada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A heat pump reports a new active alarm.",
+        "fr": "Une pompe à chaleur signale une nouvelle alarme active.",
+        "de": "Eine Wärmepumpe meldet einen neuen aktiven Alarm.",
+        "es": "Una bomba de calor indica una nueva alarma activa."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Heat pump",
+            "fr": "Pompe à chaleur",
+            "de": "Wärmepumpe",
+            "es": "Bomba de calor"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Alarm title",
+            "fr": "Titre de l'alarme",
+            "de": "Alarmtitel",
+            "es": "Título de la alarma"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heat_pump_offline",
+      "label": {
+        "en": "Heat pump offline",
+        "fr": "Pompe à chaleur hors ligne",
+        "de": "Wärmepumpe offline",
+        "es": "Bomba de calor sin conexión"
+      },
+      "description": {
+        "en": "A heat pump lost its connection to Thermia Online.",
+        "fr": "Une pompe à chaleur a perdu sa connexion à Thermia Online.",
+        "de": "Eine Wärmepumpe hat die Verbindung zu Thermia Online verloren.",
+        "es": "Una bomba de calor perdió la conexión con Thermia Online."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Heat pump",
+            "fr": "Pompe à chaleur",
+            "de": "Wärmepumpe",
+            "es": "Bomba de calor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Installation name",
+            "fr": "Nom de l'installation",
+            "de": "Name der Anlage",
+            "es": "Nombre de la instalación"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh Thermia data",
+        "fr": "Rafraîchir les données Thermia",
+        "de": "Thermia-Daten aktualisieren",
+        "es": "Actualizar datos de Thermia"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the cloud now instead of waiting for the next poll.",
+        "fr": "Lit le cloud maintenant sans attendre la prochaine lecture.",
+        "de": "Liest die Cloud jetzt, ohne auf die nächste Abfrage zu warten.",
+        "es": "Lee la nube ahora sin esperar la próxima lectura."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "installations",
+          "type": "number",
+          "label": {
+            "en": "Heat pumps read",
+            "fr": "Pompes lues",
+            "de": "Gelesene Wärmepumpen",
+            "es": "Bombas leídas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_hot_water_boost",
+      "label": {
+        "en": "Set hot water boost",
+        "fr": "Régler le boost d'eau chaude",
+        "de": "Warmwasser-Boost einstellen",
+        "es": "Ajustar refuerzo de agua caliente"
+      },
+      "description": {
+        "en": "Turn the hot water boost of a heat pump on or off.",
+        "fr": "Active ou coupe le boost d'eau chaude d'une pompe à chaleur.",
+        "de": "Schaltet den Warmwasser-Boost einer Wärmepumpe ein oder aus.",
+        "es": "Activa o desactiva el refuerzo de agua caliente de una bomba."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Heat pump",
+            "fr": "Pompe à chaleur",
+            "de": "Wärmepumpe",
+            "es": "Bomba de calor"
+          },
           "required": true
+        },
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "label": {
+            "en": "Boost enabled",
+            "fr": "Boost activé",
+            "de": "Boost aktiv",
+            "es": "Refuerzo activado"
+          },
+          "required": true,
+          "default": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "enabled",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Boost enabled",
+            "fr": "Boost activé",
+            "de": "Boost aktiv",
+            "es": "Refuerzo activado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "heat_pump_status",
+      "label": {
+        "en": "Heat pump",
+        "fr": "Pompe à chaleur",
+        "de": "Wärmepumpe",
+        "es": "Bomba de calor"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live temperatures, hot water boost and a refresh button.",
+        "fr": "Températures en direct, boost d'eau chaude et bouton de rafraîchissement.",
+        "de": "Live-Temperaturen, Warmwasser-Boost und Aktualisieren-Button.",
+        "es": "Temperaturas en vivo, refuerzo de agua caliente y botón de actualizar."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 60
     }
   ]
 }
